@@ -1,0 +1,10 @@
+build/
+dist/
+node_modules/
+*.node
+*.tgz
+.cache/
+compile_commands.json
+.DS_Store
+.venv/
+.zed/

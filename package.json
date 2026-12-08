@@ -1,0 +1,29 @@
+{
+  "name": "anybind-packages",
+  "private": true,
+  "description": "Prebuilt native C/C++ packages for Node.js, Bun, Deno, and Electron, powered by anybind.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sentomk/anybind-packages.git"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "packageManager": "npm@10.9.9",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "pack:platform": "node scripts/pack-platform.mjs",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "anybind": "github:sentomk/anybind#main",
+    "typescript": "7.0.2"
+  }
+}

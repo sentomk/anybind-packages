@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "*@*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  parse-tag:
+    runs-on: ubuntu-latest
+    outputs:
+      pkg: ${{ steps.parse.outputs.pkg }}
+      version: ${{ steps.parse.outputs.version }}
+    steps:
+      - id: parse
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PKG="${TAG%@*}"
+          VER="${TAG#*@}"
+          echo "pkg=${PKG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: parse-tag
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: darwin-arm64
+            os: macos-latest
+          - target: darwin-x64
+            os: macos-15-intel
+          - target: linux-x64-gnu
+            os: ubuntu-latest
+          - target: linux-arm64-gnu
+            os: ubuntu-24.04-arm
+          - target: win32-x64-msvc
+            os: windows-latest
+          - target: win32-arm64-msvc
+            os: windows-11-arm
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run build -- ${{ needs.parse-tag.outputs.pkg }}
+      - run: npm test -- ${{ needs.parse-tag.outputs.pkg }}
+      - name: Stage platform package
+        run: >-
+          npm run pack:platform --
+          ${{ needs.parse-tag.outputs.pkg }}
+          ${{ matrix.target }}
+          packages/${{ needs.parse-tag.outputs.pkg }}/build/${{ needs.parse-tag.outputs.pkg }}.node
+          dist/${{ needs.parse-tag.outputs.pkg }}-${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prebuild-${{ matrix.target }}
+          path: |
+            dist/${{ needs.parse-tag.outputs.pkg }}-${{ matrix.target }}
+            packages/${{ needs.parse-tag.outputs.pkg }}/build/${{ needs.parse-tag.outputs.pkg }}.d.ts
+
+  publish:
+    needs: [parse-tag, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish platform packages and main package
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PKG: ${{ needs.parse-tag.outputs.pkg }}
+        run: |
+          for dir in artifacts/prebuild-*/dist/${PKG}-*; do
+            npm publish "$dir" --access public --provenance
+          done
+          mkdir -p "packages/${PKG}/build"
+          cp artifacts/prebuild-linux-x64-gnu/packages/${PKG}/build/${PKG}.d.ts "packages/${PKG}/build/${PKG}.d.ts"
+          npm publish "packages/${PKG}" --access public --provenance

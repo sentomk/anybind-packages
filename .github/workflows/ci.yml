@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npx biome ci .
+
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            runtimes: true
+          - os: ubuntu-24.04-arm
+            runtimes: false
+          - os: macos-latest
+            runtimes: true
+          - os: windows-latest
+            runtimes: true
+          - os: windows-11-arm
+            runtimes: false
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: oven-sh/setup-bun@v2
+        if: matrix.runtimes
+      - uses: denoland/setup-deno@v2
+        if: matrix.runtimes
+        with:
+          deno-version: v2.x
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Test on Bun
+        if: matrix.runtimes
+        run: npm test -- --runtime bun
+      - name: Test on Deno
+        if: matrix.runtimes
+        run: npm test -- --runtime deno
