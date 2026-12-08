@@ -7,9 +7,6 @@
     "type": "git",
     "url": "git+https://github.com/sentomk/anybind-packages.git"
   },
-  "workspaces": [
-    "packages/*"
-  ],
   "packageManager": "npm@10.9.9",
   "engines": {
     "node": ">=18"
