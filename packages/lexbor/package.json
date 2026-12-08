@@ -1,0 +1,43 @@
+{
+  "name": "@anybind/lexbor",
+  "version": "0.1.0",
+  "description": "Fast C99 HTML5 parser and CSS selector engine for Node.js, Bun, Deno, and Electron, powered by anybind.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sentomk/anybind-packages.git",
+    "directory": "packages/lexbor"
+  },
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.mjs",
+    "index.d.ts",
+    "build/lexbor.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@anybind/lexbor-darwin-arm64": "0.1.0",
+    "@anybind/lexbor-darwin-x64": "0.1.0",
+    "@anybind/lexbor-linux-x64-gnu": "0.1.0",
+    "@anybind/lexbor-linux-arm64-gnu": "0.1.0",
+    "@anybind/lexbor-win32-x64-msvc": "0.1.0",
+    "@anybind/lexbor-win32-arm64-msvc": "0.1.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

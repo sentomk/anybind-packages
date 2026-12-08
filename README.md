@@ -5,11 +5,11 @@ Prebuilt native C/C++ packages for Node.js, Bun, Deno, and Electron, powered by
 
 ## Packages
 
-| Package            | Upstream library                                    | Status  |
-| ------------------ | --------------------------------------------------- | ------- |
-| `@anybind/quickjs` | [quickjs-ng](https://github.com/quickjs-ng/quickjs) | Ready   |
-| `@anybind/lexbor`  | [lexbor](https://github.com/lexbor/lexbor)          | Planned |
-| `@anybind/zxing`   | [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) | Planned |
+| Package            | Upstream library                                    | Status    |
+| ------------------ | --------------------------------------------------- | --------- |
+| `@anybind/quickjs` | [quickjs-ng](https://github.com/quickjs-ng/quickjs) | Published |
+| `@anybind/lexbor`  | [lexbor](https://github.com/lexbor/lexbor)          | Ready     |
+| `@anybind/zxing`   | [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) | Planned   |
 
 ## Layout
 
