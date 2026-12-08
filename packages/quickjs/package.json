@@ -1,0 +1,43 @@
+{
+  "name": "@anybind/quickjs",
+  "version": "0.1.0",
+  "description": "Sandboxed QuickJS-NG engine for Node.js, Bun, Deno, and Electron, powered by anybind.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sentomk/anybind-packages.git",
+    "directory": "packages/quickjs"
+  },
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.mjs",
+    "index.d.ts",
+    "build/quickjs.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@anybind/quickjs-darwin-arm64": "0.1.0",
+    "@anybind/quickjs-darwin-x64": "0.1.0",
+    "@anybind/quickjs-linux-x64-gnu": "0.1.0",
+    "@anybind/quickjs-linux-arm64-gnu": "0.1.0",
+    "@anybind/quickjs-win32-x64-msvc": "0.1.0",
+    "@anybind/quickjs-win32-arm64-msvc": "0.1.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
