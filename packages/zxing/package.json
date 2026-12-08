@@ -1,0 +1,43 @@
+{
+  "name": "@anybind/zxing",
+  "version": "0.1.0",
+  "description": "Fast native C++ barcode and QR code reader/writer built on zxing-cpp for Node.js, Bun, Deno, and Electron, powered by anybind.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sentomk/anybind-packages.git",
+    "directory": "packages/zxing"
+  },
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.mjs",
+    "index.d.ts",
+    "build/zxing.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@anybind/zxing-darwin-arm64": "0.1.0",
+    "@anybind/zxing-darwin-x64": "0.1.0",
+    "@anybind/zxing-linux-x64-gnu": "0.1.0",
+    "@anybind/zxing-linux-arm64-gnu": "0.1.0",
+    "@anybind/zxing-win32-x64-msvc": "0.1.0",
+    "@anybind/zxing-win32-arm64-msvc": "0.1.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
